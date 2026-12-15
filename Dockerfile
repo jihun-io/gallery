@@ -1,21 +1,5 @@
-# Stage 1: Dependencies
-FROM node:20-slim AS deps
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    openssl \
-    ca-certificates \
-    && rm -rf /var/lib/apt/lists/*
-
-WORKDIR /app
-
-# Copy package files
-COPY package.json ./
-
-# Install production dependencies
-RUN npm install --production --force && \
-    npm cache clean --force
-
-# Stage 2: Builder
-FROM node:20-slim AS builder
+# Stage 1: Builder
+FROM node:22-bookworm-slim AS builder
 RUN apt-get update && apt-get install -y --no-install-recommends \
     openssl \
     ca-certificates \
@@ -26,12 +10,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /app
 
-# Copy package files
-COPY package.json ./
-
-# Install all dependencies (including dev dependencies)
-# Remove lock file and install fresh for Linux platform
-RUN npm install --include=dev --force
+COPY package.json package-lock.json ./
+RUN npm ci --include=dev
 
 # Copy source files
 COPY . .
@@ -45,8 +25,8 @@ ENV NODE_ENV=production
 
 RUN npm run build
 
-# Stage 3: Production
-FROM node:20-slim AS runner
+# Stage 2: Production
+FROM node:22-bookworm-slim AS runner
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     openssl \

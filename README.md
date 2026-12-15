@@ -121,7 +121,7 @@ erDiagram
 ## 기술 스택
 
 - **Frontend**: Next.js 16 · TypeScript · Tailwind CSS 4
-- **Backend**: Node.js 20 · PostgreSQL 18 · Prisma · NextAuth.js
+- **Backend**: Node.js 22 · PostgreSQL 18 · Prisma · NextAuth.js
 - **Infra**: Docker · MinIO · Caddy · GitHub Actions
 
 ## 기술적 특징
