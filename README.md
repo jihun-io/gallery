@@ -72,16 +72,16 @@ graph LR
     A[Git 푸시] -->|트리거| B[GitHub Actions]
     B -->|빌드| C[멀티 스테이지<br/>Docker 빌드]
     C -->|푸시| D[GHCR]
-    D -->|SSH| E[프로덕션]
-    E -->|풀| F[Docker Compose]
-    F -->|재시작| G[컨테이너<br/>재시작]
+    D -->|main 태그 확인| E[서버]
+    E -->|새 버전 실행| F[상태 확인<br/>DB·마이그레이션]
+    F -->|통과| G[요청 전환]
 
     style A fill:#28a745,stroke:#fff,stroke-width:2px,color:#fff
     style D fill:#2088ff,stroke:#fff,stroke-width:2px,color:#fff
     style G fill:#28a745,stroke:#fff,stroke-width:2px,color:#fff
 ```
 
-**배포 특징**: 멀티 플랫폼 Docker 빌드 (amd64/arm64) · Next.js Standalone 모드 · 자동 헬스 체크
+**배포 특징**: Next.js Standalone 모드 · 새 버전이 준비된 뒤 전환하는 무중단 배포 · 적용되지 않은 마이그레이션이 있으면 전환하지 않음
 
 ## 데이터 모델
 
